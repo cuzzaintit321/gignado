@@ -6,8 +6,10 @@
 
 Stop searching. Start earning.
 
-## v0.2.0
+## v0.3.0
 Local-first Chrome MV3 extension with manual page scanning, saved candidates, a dashboard, minimum payout and hourly filters for authorized JSON feeds, five-minute background polling and new-match badge/notification attempts.
+
+Added a fictional demo mode, platform directory, manual payment ledger, dashboard shortcut and engine unit tests. Run `node --test test/engine.test.cjs` from the repository root. Demo entries are not real paid opportunities.
 
 ## Install
 Open chrome://extensions, enable Developer mode and load the extension directory. Open extension Details > Extension options for the dashboard.
@@ -18,7 +20,7 @@ Add an HTTPS endpoint you own or have explicit permission to poll. Grant its ori
 ## Roadmap
 - Verify platform permissions and build approved adapters
 - Browser integration testing and notification compatibility
-- Accounts, earnings tracking and subscription billing
+- Accounts, automated earnings reconciliation and subscription billing
 - Chrome Web Store release
 
 No automatic acceptance. Candidate payouts are not verified. No affiliation with named platforms.
