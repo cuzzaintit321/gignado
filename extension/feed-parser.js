@@ -11,7 +11,7 @@ globalThis.GigFeeds={
  const field=k=>decode(m[1].match(new RegExp('<'+k+'(?:\\s[^>]*)?>([\\s\\S]*?)<\\/'+k+'>','i'))?.[1]||'');
  const title=field('title'),url=field('link'),desc=field('description');
  // Only explicit USD payout labels, never arbitrary dollar amounts or hourly rates.
- const pay=(title+' '+desc).match(/\b(?:payout|reward|compensation)\s*:\s*(?:USD\s*\$?|US\$)\s*(\d+(?:\.\d{1,2})?)(?![\d.,]|\s*(?:\/|per\b|an?\s+hour\b))/i);
+ const pay=(title+' '+desc).match(/\b(?:payout|reward|compensation)\s*:\s*(?:USD\s*\$?|US\$)\s*(\d+(?:\.\d{1,2})?)(?![\d,]|\.\d|\s*(?:\/|per\b|an?\s+hour\b))/i);
  if(!title||!url||!pay)continue;
  const duration=(title+' '+desc).match(/\bduration\s*:\s*(\d+)\s*(?:min(?:utes?)?)\b/i);
  out.push({id:field('guid')||url,title,url,amount:Number(pay[1]),minutes:duration?Number(duration[1]):null});
