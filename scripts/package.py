@@ -33,3 +33,6 @@ with zipfile.ZipFile(target) as src,zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED
     dst.writestr('manifest.json',json.dumps(manifest,indent=2))
 tmp.replace(target)
 print(target)
+# Extract the exact submission package for unpacked Chrome testing.
+with zipfile.ZipFile(target) as z: z.extractall(out/'unpacked')
+print(out/'unpacked')
