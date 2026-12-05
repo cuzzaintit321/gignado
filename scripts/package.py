@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import json, pathlib, zipfile, subprocess, struct, zlib
+import json, pathlib, zipfile, subprocess, struct, zlib, shutil, sys
 root=pathlib.Path(__file__).resolve().parents[1]
 ext=root/'extension'
 subprocess.run(['node','--test',*map(str,sorted((root/'test').glob('*.test.cjs')))],check=True)
@@ -18,7 +18,9 @@ def png(n):
         rows.append(row)
     return b'\x89PNG\r\n\x1a\n'+chunk(b'IHDR',struct.pack('>IIBBBBB',n,n,8,2,0,0,0))+chunk(b'IDAT',zlib.compress(b''.join(rows)))+chunk(b'IEND',b'')
 out=root/'dist';out.mkdir(exist_ok=True)
-target=out/('gignado-'+manifest['version']+'.zip')
+dev='--dev' in sys.argv
+if dev: manifest['optional_host_permissions'].append('http://127.0.0.1/*')
+target=out/('gignado-'+manifest['version']+('-dev' if dev else '')+'.zip')
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
     for p in sorted(ext.rglob('*')):
         if p.is_file() and not p.name.startswith('.'): z.write(p,p.relative_to(ext))
@@ -34,5 +36,7 @@ with zipfile.ZipFile(target) as src,zipfile.ZipFile(tmp,'w',zipfile.ZIP_DEFLATED
 tmp.replace(target)
 print(target)
 # Extract the exact submission package for unpacked Chrome testing.
-with zipfile.ZipFile(target) as z: z.extractall(out/'unpacked')
-print(out/'unpacked')
+dest=out/('unpacked-dev' if dev else 'unpacked')
+if dest.exists(): shutil.rmtree(dest)
+with zipfile.ZipFile(target) as z: z.extractall(dest)
+print(dest)
