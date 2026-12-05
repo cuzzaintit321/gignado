@@ -1,3 +1,7 @@
+![GigNado](assets/cover.png)
+
+*Product concept — platform integrations and instant alerts are planned features.*
+
 # GigNado
 
 Stop searching. Start earning.
