@@ -31,3 +31,6 @@ def verify(body: LicenseRequest):
         row = db.execute("SELECT expires, revoked FROM licenses WHERE digest=?", (digest(body.key),)).fetchone()
     valid = bool(row and not row[1] and row[0] > int(time.time()))
     return {"active": valid, "plan": "pro" if valid else "free", "expires": row[0] if valid else None}
+
+from invitations import router
+app.include_router(router)
