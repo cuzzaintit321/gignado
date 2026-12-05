@@ -6,7 +6,7 @@
 
 Stop searching. Start earning.
 
-## v0.4.0 — release candidate
+## v0.5.0 — development build
 Local-first Chrome MV3 extension with manual page scanning, saved candidates, a dashboard, minimum payout and hourly filters for authorized JSON feeds, five-minute background polling and new-match badge/notification attempts.
 
 Added a fictional demo mode, platform directory, manual payment ledger, dashboard shortcut and engine unit tests. Run `node --test test/engine.test.cjs` from the repository root. Demo entries are not real paid opportunities.
@@ -16,6 +16,8 @@ Open chrome://extensions, enable Developer mode and load the extension directory
 
 ## Authorized feed setup
 Add an HTTPS endpoint you own or have explicit permission to poll. Grant its origin permission when prompted. The endpoint must return a JSON array of objects with id, title, amount (USD number), minutes (optional number), and url (HTTP or HTTPS). See test/feed.json for fictional examples. Host the sample on an authorized HTTPS server to test polling. No live marketplace feeds are included. Browser must be running; polling is best effort.
+
+RSS 2.0 support accepts authorized feeds with explicit USD reward, payout or compensation labels and optional duration labels. See test/feed.xml. Unknown payouts are skipped; no marketplace feeds are bundled. Select RSS in the dashboard when adding a feed.
 
 ## Packaging
 Run `python3 scripts/package.py` to run unit tests, check JavaScript syntax and generate a store ZIP with PNG icons. Extract the ZIP to a separate directory for browser smoke testing. See release/CHECKLIST.md and release/STORE-LISTING.md. Privacy policy draft: PRIVACY.md.
