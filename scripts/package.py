@@ -23,6 +23,10 @@ if dev: manifest['optional_host_permissions'].append('http://127.0.0.1/*')
 target=out/('gignado-'+manifest['version']+('-dev' if dev else '')+'.zip')
 with zipfile.ZipFile(target,'w',zipfile.ZIP_DEFLATED) as z:
     for p in sorted(ext.rglob('*')):
+        if not dev and p.name in ('subscription.html','subscription.js'): continue
+        if not dev and p.name=='dashboard.html':
+            z.writestr('dashboard.html',p.read_text().replace('<a href="subscription.html">Subscription</a> · ',''))
+            continue
         if p.is_file() and not p.name.startswith('.'): z.write(p,p.relative_to(ext))
     for n in (16,32,48,128): z.writestr(f'icons/icon{n}.png',png(n))
     manifest['icons']={str(n):f'icons/icon{n}.png' for n in (16,32,48,128)}
