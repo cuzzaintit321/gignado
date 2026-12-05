@@ -1,6 +1,5 @@
 ![GigNado](assets/cover.png)
 
-*Product concept — named marketplace integrations are planned, not currently supported.*
 
 # GigNado
 
