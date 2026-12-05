@@ -1,0 +1,16 @@
+[
+  {
+    "id": "demo-1",
+    "title": "Fictional research interview",
+    "amount": 25,
+    "minutes": 30,
+    "url": "https://example.com/interview"
+  },
+  {
+    "id": "demo-2",
+    "title": "Fictional survey",
+    "amount": 2,
+    "minutes": 10,
+    "url": "https://example.com/survey"
+  }
+]
