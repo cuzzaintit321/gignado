@@ -2,7 +2,7 @@
 import json, pathlib, zipfile, subprocess, struct, zlib
 root=pathlib.Path(__file__).resolve().parents[1]
 ext=root/'extension'
-subprocess.run(['node','--test',str(root/'test/engine.test.cjs')],check=True)
+subprocess.run(['node','--test',*map(str,sorted((root/'test').glob('*.test.cjs')))],check=True)
 for p in ext.glob('*.js'):
     subprocess.run(['node','--check',str(p)],check=True)
 manifest=json.loads((ext/'manifest.json').read_text())
