@@ -1,14 +1,23 @@
 {
   "manifest_version": 3,
   "name": "GigNado",
-  "version": "0.1.0",
-  "description": "Find and save paid opportunity candidates.",
+  "version": "0.2.0",
+  "description": "Discover and track paid opportunity candidates.",
   "permissions": [
     "activeTab",
     "scripting",
-    "storage"
+    "storage",
+    "alarms",
+    "notifications"
   ],
+  "optional_host_permissions": [
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
   "action": {
     "default_popup": "popup.html"
-  }
+  },
+  "options_page": "dashboard.html"
 }
