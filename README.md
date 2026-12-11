@@ -28,3 +28,9 @@ Run `python3 scripts/package.py` to run unit tests, check JavaScript syntax and 
 - Chrome Web Store release
 
 No automatic acceptance. Candidate payouts are not verified. No affiliation with named platforms.
+
+## Commercial Licensing
+
+Original proprietary material is reserved to Jason Paul Edwards. Commercial use, redistribution, resale and white-label licensing require prior written authorization and agreed licensing fees, except where existing licenses, applicable law or GitHub terms permit otherwise. Third-party materials retain their respective licenses.
+
+For pricing and licensing inquiries, visit [jasonpauledwards.com](https://jasonpauledwards.com/). See [LICENSE](LICENSE) for applicable terms.
