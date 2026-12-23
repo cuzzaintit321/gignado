@@ -3,6 +3,8 @@
 
 # GigNado
 
+[![Extension and server tests](https://github.com/cuzzaintit321/gignado/actions/workflows/tests.yml/badge.svg)](https://github.com/cuzzaintit321/gignado/actions/workflows/tests.yml)
+
 Stop searching. Start earning.
 
 ## v0.5.0 — development build
@@ -18,8 +20,33 @@ Add an HTTPS endpoint you own or have explicit permission to poll. Grant its ori
 
 RSS 2.0 support accepts authorized feeds with explicit USD reward, payout or compensation labels and optional duration labels. See test/feed.xml. Unknown payouts are skipped; no marketplace feeds are bundled. Select RSS in the dashboard when adding a feed.
 
-## Packaging
-Run `python3 scripts/package.py` to run unit tests, check JavaScript syntax and generate a store ZIP with PNG icons. Extract the ZIP to a separate directory for browser smoke testing. See release/CHECKLIST.md and release/STORE-LISTING.md. Privacy policy draft: PRIVACY.md.
+## Packaging and server setup
+
+### Package the extension
+Run `python3 scripts/package.py` to run unit tests, check JavaScript syntax and generate a store ZIP with PNG icons. Extract the ZIP to a separate directory for browser smoke testing. See `release/CHECKLIST.md` and `release/STORE-LISTING.md`. Privacy policy draft: `PRIVACY.md`.
+
+### Optional licensing and invitation server (`server/`)
+Copy [`.env.example`](.env.example) to `.env`, set `GIGNADO_FEED_TOKEN` (at least 32 random characters), and start the hardened container:
+
+```bash
+docker compose -f server/compose.yaml up -d --build
+```
+
+Issue or revoke local development licenses:
+
+```bash
+python3 server/manage.py issue --days 30
+python3 server/manage.py revoke <64-char-sha256-digest>
+```
+
+| Endpoint | Auth | Purpose |
+| --- | --- | --- |
+| `GET /health` | None | SQLite database connectivity probe |
+| `POST /v1/license/verify` | License key body | Verify license key active status and expiration |
+| `POST /v1/invitations` | `Bearer GIGNADO_FEED_TOKEN` | Ingest validated opportunity invitation |
+| `GET /v1/invitations` | `Bearer GIGNADO_FEED_TOKEN` | List invitations from the last 7 days |
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [SECURITY.md](SECURITY.md), [CONTRIBUTING.md](CONTRIBUTING.md), and [CHANGELOG.md](CHANGELOG.md) for architecture, security controls, contributor setup, and release notes.
 
 ## Roadmap
 - Verify platform permissions and build approved adapters
