@@ -7,6 +7,18 @@
 
 Stop searching. Start earning.
 
+## Engineering overview
+
+A browser-based opportunity discovery system combining Manifest V3 extension logic, permission-scoped feed ingestion and an optional local server. Filtering and candidate storage are performed without automatically applying for jobs or guaranteeing income.
+
+**Source map**
+
+- [`extension`](extension) — Browser extension.
+- [`server`](server) — Optional server.
+- [`docs`](docs) — Technical documentation.
+- [`test`](test) — Feed and engine fixtures.
+- [`tests`](tests) — Server/packaging tests.
+
 ## v0.5.0 — development build
 Local-first Chrome MV3 extension with manual page scanning, saved candidates, a dashboard, minimum payout and hourly filters for authorized JSON feeds, five-minute background polling and new-match badge/notification attempts.
 
